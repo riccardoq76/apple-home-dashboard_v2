@@ -7,8 +7,8 @@ import { localize } from '../utils/LocalizationService';
  * "Now playing" row at the top of the home page, right under the chips.
  *
  * Shows what one speaker or TV is playing: artwork, title, artist, the player's room and name,
- * a hairline progress bar and previous / play-pause / next. It is a thin full-width row styled like an
- * active speaker card (white, dark text), so it reads as part of the same family. It appears by itself when something starts playing and goes
+ * a hairline progress bar and previous / play-pause / next. It is a thin full-width row in the same grey
+ * glass as the calendar and weather cards, so it blends with the other home widgets. It appears by itself when something starts playing and goes
  * away when everything stops; a paused player stays for a few minutes so it can be resumed from here.
  * With several players at once it shows the one that started last, with "+N" for the others.
  * Tapping the card opens the same media dialog as the speaker cards.
@@ -324,7 +324,7 @@ export class NowPlayingSection {
 
     const style = document.createElement('style');
     style.id = 'apple-now-playing-styles';
-    // Same look as an active speaker card: white background, dark text, Apple fonts
+    // Same look as the other home cards (calendar, weather): grey glass, white text, Apple fonts
     style.textContent = `
       /* Opens and closes smoothly (0fr -> 1fr), so the sections below slide instead of jumping */
       .apple-now-playing-slot {
@@ -347,8 +347,12 @@ export class NowPlayingSection {
         align-items: center;
         gap: 10px;
         border-radius: 16px;
-        background: var(--apple-card-bg-active, #ffffff);
-        color: var(--apple-text-active, #1d1d1f);
+        /* Same frosted grey glass as the calendar, weather and battery cards */
+        background: var(--apple-card-bg-inactive, rgba(0, 0, 0, 0.3));
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        color: white;
         box-sizing: border-box;
         width: 100%;
         cursor: pointer;
@@ -365,13 +369,13 @@ export class NowPlayingSection {
         height: 40px;
         border-radius: 9px;
         overflow: hidden;
-        background: rgba(0, 0, 0, 0.06);
+        background: rgba(255, 255, 255, 0.1);
         display: flex;
         align-items: center;
         justify-content: center;
       }
       .np-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
-      .np-art ha-icon { --mdc-icon-size: 22px; color: rgba(0, 0, 0, 0.35); }
+      .np-art ha-icon { --mdc-icon-size: 22px; color: rgba(255, 255, 255, 0.55); }
 
       .np-text { display: flex; flex-direction: column; min-width: 0; }
       .np-title, .np-sub-text {
@@ -393,14 +397,14 @@ export class NowPlayingSection {
         font-size: 12px;
         font-weight: 500;
         line-height: 1.3;
-        color: rgba(0, 0, 0, 0.5);
+        color: rgba(255, 255, 255, 0.6);
       }
       .np-device-icon { --mdc-icon-size: 13px; flex-shrink: 0; }
       .np-more {
         flex-shrink: 0;
         padding: 0 5px;
         border-radius: 7px;
-        background: rgba(0, 0, 0, 0.08);
+        background: rgba(255, 255, 255, 0.15);
         font-size: 11px;
         font-weight: 600;
         line-height: 15px;
@@ -413,7 +417,7 @@ export class NowPlayingSection {
         border: none;
         border-radius: 50%;
         background: transparent;
-        color: var(--apple-text-active, #1d1d1f);
+        color: white;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -424,7 +428,7 @@ export class NowPlayingSection {
       }
       .np-btn ha-icon { --mdc-icon-size: 22px; }
       .np-btn.main ha-icon { --mdc-icon-size: 26px; }
-      .np-btn:active { background: rgba(0, 0, 0, 0.08); transform: scale(0.92); }
+      .np-btn:active { background: rgba(255, 255, 255, 0.15); transform: scale(0.92); }
 
       /* Hairline progress along the bottom edge of the row */
       .np-progress {
@@ -434,13 +438,13 @@ export class NowPlayingSection {
         bottom: 3px;
         height: 2px;
         border-radius: 1px;
-        background: rgba(0, 0, 0, 0.08);
+        background: rgba(255, 255, 255, 0.15);
         overflow: hidden;
       }
       .np-progress-fill {
         height: 100%;
         width: 0;
-        background: rgba(0, 0, 0, 0.45);
+        background: rgba(255, 255, 255, 0.7);
         transition: width 1s linear;
       }
       /* RTL: direction is inherited, so the grid and the fill (a block at inline-start) flip by themselves */
