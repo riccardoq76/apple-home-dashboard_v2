@@ -83,6 +83,13 @@ No manual YAML card definitions required.
 **Switch handling:** Regular switches are excluded by default (to avoid clutter from technical / helper switches). Outlets (device_class=outlet) are always shown. You can enable all switches or selectively add specific ones via customization.
 
 ---
+## 🆕 What's New in v1.14.1
+
+### Now playing row
+- The row now uses the same **frosted grey glass** and white text as the calendar, weather and battery cards, so it blends with the other widgets on the home page
+- Fixed an empty artwork box when the first player shown has no artwork: it now shows the music or TV icon
+
+---
 ## 🆕 What's New in v1.14.0
 
 ### Now playing on the home page
