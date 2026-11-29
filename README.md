@@ -83,6 +83,16 @@ No manual YAML card definitions required.
 **Switch handling:** Regular switches are excluded by default (to avoid clutter from technical / helper switches). Outlets (device_class=outlet) are always shown. You can enable all switches or selectively add specific ones via customization.
 
 ---
+## 🆕 What's New in v1.14.0
+
+### Now playing on the home page
+- When a **speaker or TV** is playing, a thin row appears at the top of the home page, right under the chips: artwork, title, artist with the room and the player, a thin progress bar and previous / play-pause / next. It looks like the speaker cards when they are on
+- It opens by itself when something starts playing and closes when everything stops, sliding smoothly so the sections below move gently instead of jumping. A paused player stays for 10 minutes, so you can resume it from there
+- It is not one of the sections you reorder: weather, calendar and your arrangement stay where you put them
+- With several players at once it shows the one that started last, with **+N** for the others. Speakers grouped together count once, and groups of media players are left out
+- Tap the row to open the media dialog (volume, sources, speakers). On narrow phones only play/pause is shown
+
+---
 ## 🆕 What's New in v1.13.1
 
 ### Speakers & TVs counts
