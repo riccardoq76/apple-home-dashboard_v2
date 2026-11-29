@@ -37,7 +37,8 @@ export class NowPlayingSection {
   private slot?: HTMLElement;
   private excluded: Set<string> = new Set();
   private currentId = '';
-  private lastArtUrl = '';
+  // null = nothing drawn yet, so a player without artwork still gets its fallback icon
+  private lastArtUrl: string | null = null;
   private lastSignature = '';
   private progressTimer?: number;
   private hideTimer?: number;
@@ -68,7 +69,7 @@ export class NowPlayingSection {
     // A fresh render (navigation, settings change) replaces the old slot
     this.clearTimers();
     this.currentId = '';
-    this.lastArtUrl = '';
+    this.lastArtUrl = null;
     this.lastSignature = '';
 
     const slot = document.createElement('div');
