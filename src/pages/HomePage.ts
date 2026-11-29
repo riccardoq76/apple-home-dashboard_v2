@@ -9,6 +9,7 @@ import { WeatherSection } from '../sections/WeatherSection';
 import { EnergySection } from '../sections/EnergySection';
 import { BatterySection } from '../sections/BatterySection';
 import { CalendarSection } from '../sections/CalendarSection';
+import { NowPlayingSection } from '../sections/NowPlayingSection';
 import { Entity } from '../types/types';
 
 export class HomePage {
@@ -21,6 +22,7 @@ export class HomePage {
   private energySection?: EnergySection;
   private batterySection?: BatterySection;
   private calendarSection?: CalendarSection;
+  private nowPlayingSection?: NowPlayingSection;
   private _hass?: any;
   private _title?: string;
   private _config?: any;
@@ -31,6 +33,8 @@ export class HomePage {
 
   set hass(hass: any) {
     this._hass = hass;
+    // The now playing card follows the players live (it appears and disappears without a re-render)
+    this.nowPlayingSection?.update(hass);
   }
 
   async setConfig(config: any) {
@@ -55,6 +59,7 @@ export class HomePage {
       this.energySection = new EnergySection(this.customizationManager);
       this.batterySection = new BatterySection(this.customizationManager);
       this.calendarSection = new CalendarSection(this.customizationManager);
+      this.nowPlayingSection = new NowPlayingSection(this.customizationManager);
     }
   }
 
@@ -208,7 +213,8 @@ export class HomePage {
       !this.weatherSection ||
       !this.energySection ||
       !this.batterySection ||
-      !this.calendarSection
+      !this.calendarSection ||
+      !this.nowPlayingSection
     ) {
       throw new Error('Required sections not initialized');
     }
@@ -330,6 +336,13 @@ export class HomePage {
         if (b === 'favorites_section') return 1;
         return a.localeCompare(b);
       });
+    }
+
+    // The now playing row always sits right under the chips, outside the section order: it opens and
+    // closes by itself while players start and stop, so it must not move the user's arranged sections
+    const excludedForMedia = new Set((await this.customizationManager.getExcludedFromDashboard()) || []);
+    if (NowPlayingSection.hasPlayers(hass, excludedForMedia)) {
+      await this.nowPlayingSection.render(container, hass);
     }
 
     // Render the visible sections in order. Card sections (weather, energy, calendar, batteries) that are
